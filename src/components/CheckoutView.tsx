@@ -40,6 +40,14 @@ const OFFERS_DATA: OfferItem[] = [
 ];
 
 export default function CheckoutView({ onBack }: CheckoutViewProps) {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const [selectedOffers, setSelectedOffers] = useState<number[]>([]);
   const [paymentMethod, setPaymentMethod] = useState<"pix" | "card">("pix");
   const [isProcessing, setIsProcessing] = useState(false);
@@ -117,7 +125,7 @@ export default function CheckoutView({ onBack }: CheckoutViewProps) {
     }
   };
 
-  const basePrice = 8.00;
+  const basePrice = 12.00;
   
   const handleToggleOffer = (id: number) => {
     const isAdding = !selectedOffers.includes(id);
@@ -154,7 +162,7 @@ export default function CheckoutView({ onBack }: CheckoutViewProps) {
     } else {
       message += `Quero fazer o pagamento do meu pedido com cartão! Aqui estão os detalhes do meu pedido:\n`;
     }
-    message += `✅ Trilha da Bênção (R$ 8,00)\n`;
+    message += `✅ Caminho da Vitória (R$ 12,00)\n`;
 
     if (selectedOffers.length > 0) {
       message += `\n*Ofertas Adicionais Selecionadas:*\n`;
@@ -204,6 +212,7 @@ export default function CheckoutView({ onBack }: CheckoutViewProps) {
       } catch (err) {
         console.log("Navigation blocked by iframe restrictions, user can click the green button directly.", err);
       }
+      scrollToTop();
     }, 1500);
   };
 
@@ -268,7 +277,7 @@ export default function CheckoutView({ onBack }: CheckoutViewProps) {
                   
                   <div className="flex-grow flex flex-col gap-1.5 text-left">
                     <span className="text-sm font-medium leading-relaxed select-text block">
-                      Se além de adquirir a Trilha da Bênção, você também quer isto: <span className="font-semibold text-white">{offer.text} R${offer.price.toFixed(2).replace(".", ",")}</span>
+                      Se além de adquirir o Caminho da Vitória, você também quer isto: <span className="font-semibold text-white">{offer.text} R${offer.price.toFixed(2).replace(".", ",")}</span>
                     </span>
                     <span className="text-xs font-semibold text-orange-400 block">
                       Clique nesse quadrado 🔳
@@ -293,8 +302,8 @@ export default function CheckoutView({ onBack }: CheckoutViewProps) {
             {/* Calculations */}
             <div className="space-y-3 text-sm">
               <div className="flex justify-between text-neutral-400">
-                <span className="select-text">Acesso à Trilha da Bênção</span>
-                <span className="font-mono text-white">R$ 8,00</span>
+                <span className="select-text">Acesso ao Caminho da Vitória</span>
+                <span className="font-mono text-white">R$ 12,00</span>
               </div>
               
               {selectedOffers.map((id) => {
@@ -332,6 +341,11 @@ export default function CheckoutView({ onBack }: CheckoutViewProps) {
                     href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => {
+                      setTimeout(() => {
+                        scrollToTop();
+                      }, 100);
+                    }}
                     className="w-full inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 active:scale-[0.98] text-neutral-950 py-3.5 px-5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer transition-all shadow-md shadow-green-500/10 animate-pulse"
                   >
                     <span>🟢 CLIQUE AQUI PARA ENVIAR COMPROVANTE</span>
@@ -361,6 +375,9 @@ export default function CheckoutView({ onBack }: CheckoutViewProps) {
                         event: 'iniciou_pagamento_cartao_wpp',
                         forma_pagamento: 'cartao_credito'
                       });
+                      setTimeout(() => {
+                        scrollToTop();
+                      }, 100);
                     }}
                     className="w-full inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 active:scale-[0.98] text-neutral-950 py-3.5 px-5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer transition-all shadow-md shadow-green-500/10 animate-pulse"
                   >
@@ -413,6 +430,7 @@ export default function CheckoutView({ onBack }: CheckoutViewProps) {
                       } catch (err) {
                         console.log("Navigation blocked by browser restrictions. User can click fallback green button.", err);
                       }
+                      scrollToTop();
                     }}
                     className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold tracking-wider transition-all cursor-pointer ${
                       paymentMethod === "card"

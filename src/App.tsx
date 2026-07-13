@@ -9,7 +9,7 @@ declare global {
 }
 
 const CtaButton = ({ onClick, text, id }: { onClick: (id: string, text: string) => void; text?: string; id: string }) => {
-  const buttonText = text || "Quero ter acesso a esse Caminha da Vitória que vai me permitir conseguir tudo isso acima";
+  const buttonText = text || "Quero ter acesso a esse Caminho da Vitória que vai me permitir ter tudo isso acima!";
   return (
     <div className="w-full max-w-2xl mx-auto my-6 px-4">
       <button
